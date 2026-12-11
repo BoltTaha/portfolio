@@ -22,7 +22,7 @@ export default function Testimonials() {
             >
               {"★".repeat(t.rating)}
             </div>
-            <p className="flex-1 font-serif italic text-lg leading-snug text-ink mb-4">
+            <p className="testimonial-quote flex-1 font-serif italic text-ink mb-4">
               &ldquo;{t.quote}&rdquo;
             </p>
             <div className="font-mono text-xs uppercase tracking-[0.06em] text-ink-mute">
