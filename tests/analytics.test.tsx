@@ -1,9 +1,13 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import Link from "next/link";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
 import { eventForHref } from "@/lib/analytics";
 
 const { track } = vi.hoisted(() => ({ track: vi.fn() }));
+
+vi.mock("next/navigation", () => ({ usePathname: () => "/" }));
+vi.mock("@vercel/analytics/next", () => ({ Analytics: () => null }));
 
 vi.mock("@vercel/analytics", () => ({ track }));
 
@@ -48,6 +52,45 @@ describe("privacy-conscious analytics", () => {
     });
     expect(JSON.stringify(track.mock.calls)).not.toContain("email");
     expect(JSON.stringify(track.mock.calls)).not.toContain("message");
+  });
+
+  it("tracks a demo’s first playback only", () => {
+    const { container } = render(
+      <>
+        <AnalyticsEvents />
+        <video data-analytics-demo="basketball_demo" />
+      </>,
+    );
+    const video = container.querySelector("video")!;
+    fireEvent.play(video);
+    fireEvent.play(video);
+    expect(track).toHaveBeenCalledTimes(1);
+    expect(track).toHaveBeenCalledWith("play_demo", {
+      page: "/",
+      location: "main",
+      action: "basketball_demo",
+    });
+  });
+
+  it("tracks a case study destination without its query or hash", () => {
+    render(
+      <main>
+        <AnalyticsEvents />
+        <Link
+          href="/client-work/basketball-clip-finder?email=somebody@example.invalid#demo"
+          onClick={(event) => event.preventDefault()}
+          prefetch={false}
+        >
+          Open diagnostic demo
+        </Link>
+      </main>,
+    );
+    fireEvent.click(screen.getByText("Open diagnostic demo"));
+    expect(track).toHaveBeenCalledExactlyOnceWith("click_case_study", {
+      page: "/",
+      location: "main",
+      destination: "/client-work/basketball-clip-finder",
+    });
   });
 
   it("tracks the contact modal trigger once", () => {

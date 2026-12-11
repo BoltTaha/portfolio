@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
 import ContactModal from "@/components/ContactModal";
 const links = [
@@ -11,6 +12,16 @@ const links = [
   { href: "/contact", label: "Contact" },
 ];
 export default function Nav() {
+  const pathname = usePathname();
+  const current = (href: string) => {
+    if (pathname === href) return "page";
+    if (
+      pathname.startsWith(`${href}/`) ||
+      (href === "/projects" && pathname.startsWith("/client-work/"))
+    ) {
+      return "location";
+    }
+  };
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   return (
@@ -18,7 +29,12 @@ export default function Nav() {
       aria-label="Main navigation"
       className="site-nav"
       onKeyDown={(event) => {
-        if (event.key === "Escape" && open) {
+        if (
+          event.key === "Escape" &&
+          open &&
+          !event.defaultPrevented &&
+          !(event.target as HTMLElement).closest("dialog")
+        ) {
           setOpen(false);
           toggle.current?.focus();
         }
@@ -27,6 +43,7 @@ export default function Nav() {
       <div className="page-wrap nav-inner">
         <Link
           href="/"
+          prefetch={false}
           className="wordmark"
           aria-label="bolttaha — Muhammad Taha home"
           onClick={() => setOpen(false)}
@@ -35,7 +52,12 @@ export default function Nav() {
         </Link>
         <div className="desktop-links">
           {links.map((link) => (
-            <Link href={link.href} key={link.href}>
+            <Link
+              href={link.href}
+              prefetch={false}
+              key={link.href}
+              aria-current={current(link.href)}
+            >
               {link.label}
             </Link>
           ))}
@@ -51,7 +73,7 @@ export default function Nav() {
           >
             {open ? "×" : "☰"}
           </button>
-          <ContactModal />
+          <ContactModal onOpen={() => setOpen(false)} />
         </div>
       </div>
       <div
@@ -60,7 +82,13 @@ export default function Nav() {
         className="mobile-links page-wrap"
       >
         {links.map((link) => (
-          <Link href={link.href} key={link.href} onClick={() => setOpen(false)}>
+          <Link
+            href={link.href}
+            prefetch={false}
+            key={link.href}
+            aria-current={current(link.href)}
+            onClick={() => setOpen(false)}
+          >
             {link.label}
           </Link>
         ))}

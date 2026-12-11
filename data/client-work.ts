@@ -17,7 +17,9 @@ export interface ClientCaseStudy {
   outcomes: string[];
   proofPoints: string[];
   limitations: string[];
-  searchQuestions: string[];
+  questions: Array<{ question: string; answer: string }>;
+  workflow: string[];
+  updated: string;
 }
 
 export const clientCaseStudies: ClientCaseStudy[] = [
@@ -32,7 +34,7 @@ export const clientCaseStudies: ClientCaseStudy[] = [
     clientContext: "US sports analytics client on Upwork",
     dateRange: "March 31, 2026 - August 14, 2026",
     commercialEvidence:
-      "$540 fixed-price engagement with two public 5.0 client reviews on Upwork.",
+      "Paid client delivery with two public five-star Upwork reviews.",
     summary:
       "A basketball video-analysis system that scans game footage, detects made baskets, and exports 20-second highlight clips around each score.",
     directAnswer:
@@ -78,10 +80,30 @@ export const clientCaseStudies: ClientCaseStudy[] = [
       "The product intentionally favors recall first, then uses fast false-positive review to clean remaining edge cases.",
       "Jersey-number or team identification was left as a possible future enhancement rather than presented as completed.",
     ],
-    searchQuestions: [
-      "Who can build a basketball video analysis script?",
-      "Who builds computer vision systems for sports highlights?",
-      "Which AI engineer can detect made baskets from game footage?",
+    workflow: [
+      "Recorded game",
+      "Ball and hoop detection",
+      "Scoring check",
+      "Timestamped clips",
+      "Operator review",
+    ],
+    updated: "2026-12-12",
+    questions: [
+      {
+        question: "How long were the clips?",
+        answer:
+          "Each clip targeted a 20-second window around a made basket, starting 15 seconds before the detected event and ending five seconds after.",
+      },
+      {
+        question: "What happened when the system flagged a rim-out?",
+        answer:
+          "The verification stage rejected obvious near misses before export. An operator could remove remaining false clips from a dashboard without rewatching the full game.",
+      },
+      {
+        question: "How should a new camera setup be evaluated?",
+        answer:
+          "Compare detections against a manually marked set of full games from that setup. Count missed makes and extra clips separately, and measure how long an operator spends reviewing the output. The diagnostic video shows the workflow on one example.",
+      },
     ],
   },
   {
@@ -110,13 +132,11 @@ export const clientCaseStudies: ClientCaseStudy[] = [
       "The client needed a controlled preprocessing workflow for large collections of scanned county property records, with data remaining on approved client machines and outputs preserving the operational folder structure.",
     constraints: [
       "Client documents must not be processed on personal machines or unapproved infrastructure.",
-      "Production data lives on the TFD-Utility environment under E:\\County Data\\Dallas County\\Property and outputs are written to E:\\Processed_Output.",
       "The input structure is organized by Year\\Month\\Date and may contain multi-page TIFF files.",
       "Large unattended batches need resume behavior, failure tracking, and stable scheduler execution.",
     ],
     implementation: [
-      "Configured environment access through approved NordVPN Meshnet and Remote Desktop workflows.",
-      "Built a configurable pipeline driven by config/pipeline.yaml with profiles for all years, 2025 pilot, 1972, and 2021 batches.",
+      "Built configurable profiles for pilot batches and full archive processing.",
       "Implemented preprocessing stages for orientation correction, deskewing, artifact cleanup, noise reduction, illumination correction, contrast normalization, and adaptive thresholding.",
       "Preserved input folder structure under the processed-output root and handled multi-page TIFFs page by page with document_p0001-style output naming.",
       "Added resume and failure manifests so long runs can continue safely after interruption.",
@@ -129,8 +149,6 @@ export const clientCaseStudies: ClientCaseStudy[] = [
       "Separated code/configuration from environment-specific storage paths so drive changes can be handled in configuration.",
     ],
     proofPoints: [
-      "Documented production paths: E:\\County Data\\Dallas County\\Property and E:\\Processed_Output.",
-      "Profiles cover all_years_nas, 2025_pilot_nas, 1972, and 2021 processing modes.",
       "Operational guide documents resume logs, failure TSVs, runtime logs, multi-page TIFF output, and scheduled unattended execution.",
     ],
     limitations: [
@@ -138,10 +156,29 @@ export const clientCaseStudies: ClientCaseStudy[] = [
       "Client data and repository access are private, so the public portfolio summarizes architecture and operations without exposing documents.",
       "Drive mappings and scheduler permissions depend on client IT configuration.",
     ],
-    searchQuestions: [
-      "Who can build an OCR preprocessing pipeline?",
-      "Who builds document AI systems for scanned records?",
-      "Which AI engineer can process large TIFF archives for OCR?",
+    workflow: [
+      "TIFF archive",
+      "Page cleanup",
+      "OCR-ready PNGs",
+      "Batch logs and recovery",
+    ],
+    updated: "2026-12-12",
+    questions: [
+      {
+        question: "Did the project extract text?",
+        answer:
+          "The documented pipeline prepares images for downstream OCR. It corrects orientation and visual artifacts and preserves the folder structure for later extraction and review.",
+      },
+      {
+        question: "How did it handle interrupted runs?",
+        answer:
+          "It recorded completed inputs and failures so a scheduled batch could resume without starting over.",
+      },
+      {
+        question: "What should a new scan batch be checked for?",
+        answer:
+          "Compare source and output pages for orientation, completeness, and text legibility. Verify that the count and folder layout match the input and that unreadable files appear in the failure log.",
+      },
     ],
   },
 ];

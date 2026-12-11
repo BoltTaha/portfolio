@@ -2,7 +2,8 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { site } from "@/data/site";
-export const alt = "Muhammad Taha — AI & Software Engineer";
+export const alt =
+  "Muhammad Taha — Computer Vision & Video Intelligence Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 export default async function Image() {
@@ -47,7 +48,7 @@ export default async function Image() {
           {site.role}
         </div>
         <div style={{ fontSize: 23, color: "#6B6455" }}>
-          AI applications · Backend services · Data pipelines
+          Sports analytics · Visual inspection · Edge AI
         </div>
         <div style={{ fontSize: 22, marginTop: 44 }}>muhammadtaha.app</div>
       </div>

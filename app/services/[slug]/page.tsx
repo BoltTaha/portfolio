@@ -1,3 +1,5 @@
+import { contactHref } from "@/lib/inquiry";
+import { socialImage } from "@/data/social";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
@@ -20,6 +22,7 @@ export async function generateMetadata({ params }: Props) {
         service.metaTitle,
         service.metaDescription,
         `/services/${service.slug}`,
+        { image: socialImage(service.slug) },
       )
     : {};
 }
@@ -27,6 +30,8 @@ export async function generateMetadata({ params }: Props) {
 export default async function ServicePage({ params }: Props) {
   const service = getService((await params).slug);
   if (!service) notFound();
+  const inquiry = contactHref(service.topic ?? "software");
+  const basketball = service.slug === "basketball-video-analytics";
   const schema = {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -65,28 +70,35 @@ export default async function ServicePage({ params }: Props) {
           ))}
         </div>
         <div className="flex flex-wrap gap-3 mt-8">
-          <Link className="button solid" href="/contact">
-            Discuss this work
+          <Link
+            className="button solid"
+            href={inquiry}
+            data-analytics-action="project_inquiry"
+          >
+            Discuss your project
           </Link>
-          <a className="button" href="/resume.pdf">
-            View resume
-          </a>
+          <Link
+            className="button"
+            href={
+              basketball
+                ? "/client-work/basketball-clip-finder#demo"
+                : "#evidence"
+            }
+          >
+            {basketball ? "See the demo" : "See relevant work"}
+          </Link>
         </div>
       </header>
-      <dl className="case-facts">
-        <div>
-          <dt>Search intent</dt>
-          <dd>{service.searchIntent}</dd>
-        </div>
-        <div>
-          <dt>Best fit</dt>
-          <dd>{service.whoItHelps}</dd>
-        </div>
-        <div>
-          <dt>Proof</dt>
-          <dd>{service.proof.map((item) => item.label).join(", ")}</dd>
-        </div>
-      </dl>
+      <div className="case-summary">
+        <h2>Who this helps</h2>
+        <p>{service.whoItHelps}</p>
+        {service.engagement && (
+          <>
+            <h2 className="mt-5">A practical first milestone</h2>
+            <p>{service.engagement}</p>
+          </>
+        )}
+      </div>
       <div className="case-body">
         <section>
           <p className="eyebrow">01 / Client problems</p>
@@ -106,13 +118,9 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </ul>
         </section>
-        <section>
+        <section id="evidence">
           <p className="eyebrow">03 / Evidence</p>
-          <h2>Relevant proof.</h2>
-          <p>
-            These links connect the service offer to visible work, client case
-            studies, or project pages already published on the portfolio.
-          </p>
+          <h2>Relevant work.</h2>
           <ul className="source-list">
             {service.proof.map((item) => (
               <li key={item.href}>
@@ -141,6 +149,17 @@ export default async function ServicePage({ params }: Props) {
             ))}
           </ul>
         </section>
+        {service.questions && (
+          <section>
+            <h2>Before we start</h2>
+            {service.questions.map(({ question, answer }) => (
+              <div key={question}>
+                <h3>{question}</h3>
+                <p>{answer}</p>
+              </div>
+            ))}
+          </section>
+        )}
       </div>
       <aside className="case-cta">
         <h2>Have a similar workflow?</h2>
@@ -148,7 +167,11 @@ export default async function ServicePage({ params }: Props) {
           Send the input type, current process, target output, and any examples
           you can share. I will suggest a practical first milestone.
         </p>
-        <Link className="button" href="/contact">
+        <Link
+          className="button"
+          href={inquiry}
+          data-analytics-action="project_inquiry"
+        >
           Get in touch →
         </Link>
       </aside>

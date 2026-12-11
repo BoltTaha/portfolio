@@ -1,15 +1,31 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import ContactForm from "@/components/ContactForm";
-export default function ContactModal() {
+import { usePathname } from "next/navigation";
+import dynamic from "next/dynamic";
+const ContactForm = dynamic(() => import("@/components/ContactForm"), {
+  loading: ({ error }) =>
+    error ? (
+      <p role="alert" className="text-ink-soft">
+        The form couldn&apos;t load here.{" "}
+        <a className="text-link" href="/contact#inquiry">
+          Open the contact page
+        </a>
+        .
+      </p>
+    ) : (
+      <p role="status">Loading the inquiry form…</p>
+    ),
+});
+export default function ContactModal({ onOpen }: { onOpen: () => void }) {
+  const path = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
-  const trigger = useRef<HTMLButtonElement>(null);
+  const trigger = useRef<HTMLAnchorElement>(null);
   const titleId = useId();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     if (!open) return;
     const previous = document.body.style.overflow;
-    dialog.current?.showModal();
+    if (dialog.current && !dialog.current.open) dialog.current.showModal();
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = previous;
@@ -20,15 +36,31 @@ export default function ContactModal() {
   }
   return (
     <>
-      <button
+      <a
         ref={trigger}
-        onClick={() => setOpen(true)}
+        href="/contact#inquiry"
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          if (
+            event.metaKey ||
+            event.ctrlKey ||
+            event.shiftKey ||
+            event.altKey ||
+            typeof HTMLDialogElement === "undefined" ||
+            typeof HTMLDialogElement.prototype.showModal !== "function"
+          )
+            return;
+          event.preventDefault();
+          onOpen();
+          setOpen(true);
+        }}
         className="button nav-contact"
         data-analytics-event="click_contact"
         data-analytics-location="nav"
+        data-analytics-action="modal_open"
       >
         Get in touch
-      </button>
+      </a>
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
@@ -37,7 +69,7 @@ export default function ContactModal() {
           if (event.key !== "Tab") return;
           const controls = Array.from(
             event.currentTarget.querySelectorAll<HTMLElement>(
-              'button:not(:disabled), input:not(:disabled):not([tabindex="-1"]), textarea:not(:disabled), a[href]',
+              'button:not(:disabled), input:not(:disabled):not([tabindex="-1"]), textarea:not(:disabled), select:not(:disabled), a[href]',
             ),
           );
           const first = controls[0];
@@ -82,7 +114,7 @@ export default function ContactModal() {
                 ×
               </button>
             </div>
-            <ContactForm analyticsLocation="contact_modal" />
+            <ContactForm key={path} analyticsLocation="contact_modal" />
           </>
         )}
       </dialog>

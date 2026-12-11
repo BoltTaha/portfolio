@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { Analytics } from "@vercel/analytics/next";
+import { analyticsPath, getCampaign } from "@/lib/inquiry";
 import {
   eventForHref,
   trackEvent,
@@ -12,6 +15,7 @@ const validEvents = new Set<AnalyticsEvent>([
   "click_github",
   "click_resume",
   "click_contact",
+  "click_booking",
   "click_linkedin",
   "click_upwork",
 ]);
@@ -35,8 +39,31 @@ function eventLocation(element: HTMLElement): AnalyticsLocation {
   return "unknown";
 }
 
-export default function AnalyticsEvents() {
+const actions = [
+  "project_inquiry",
+  "modal_open",
+  "direct_email",
+  "booking",
+  "basketball_demo",
+  "safety_demo",
+  "road_demo",
+];
+
+export default function AnalyticsEvents({ hosted }: { hosted?: boolean }) {
+  const path = usePathname();
   useEffect(() => {
+    getCampaign();
+  }, [path]);
+  useEffect(() => {
+    const played = new WeakSet<HTMLVideoElement>();
+    function handlePlay(event: Event) {
+      const video = event.target;
+      if (!(video instanceof HTMLVideoElement) || played.has(video)) return;
+      const action = video.dataset.analyticsDemo;
+      if (!action || !actions.includes(action)) return;
+      played.add(video);
+      trackEvent("play_demo", "main", action);
+    }
     function handleClick(event: MouseEvent) {
       if (!(event.target instanceof Element)) return;
 
@@ -54,12 +81,44 @@ export default function AnalyticsEvents() {
             : null;
 
       if (!analyticsEvent) return;
-      trackEvent(analyticsEvent, eventLocation(element));
+      const action = element.dataset.analyticsAction;
+      const target =
+        element instanceof HTMLAnchorElement
+          ? element.getAttribute("href")
+          : null;
+      const channel =
+        target?.startsWith("mailto:") ||
+        target?.startsWith("/cdn-cgi/l/email-protection")
+          ? "direct_email"
+          : undefined;
+      trackEvent(
+        analyticsEvent,
+        eventLocation(element),
+        action && actions.includes(action) ? action : channel,
+        analyticsEvent === "click_case_study" &&
+          element instanceof HTMLAnchorElement
+          ? element.pathname
+          : undefined,
+      );
     }
 
     document.addEventListener("click", handleClick);
-    return () => document.removeEventListener("click", handleClick);
+    document.addEventListener("play", handlePlay, true);
+    return () => {
+      document.removeEventListener("click", handleClick);
+      document.removeEventListener("play", handlePlay, true);
+    };
   }, []);
 
-  return null;
+  return hosted ? (
+    <Analytics
+      beforeSend={(event) => {
+        const url = new URL(event.url, window.location.origin);
+        url.search = "";
+        url.hash = "";
+        url.pathname = analyticsPath(url.pathname);
+        return { ...event, url: url.href };
+      }}
+    />
+  ) : null;
 }

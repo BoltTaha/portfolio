@@ -21,7 +21,7 @@ function submit() {
 }
 describe("contact submissions", () => {
   beforeEach(() => {
-    track.mockClear();
+    track.mockReset();
     vi.stubEnv("NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY", "test-public-key");
   });
   it("keeps labels unique with two forms on the page", () => {
@@ -43,10 +43,13 @@ describe("contact submissions", () => {
     submit();
     expect(await screen.findByText(/Message sent/)).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("Message sent");
-    const body = fetch.mock.calls[0][1].body as FormData;
-    expect(body.get("email")).toBe("visitor@example.com");
-    expect(body.get("access_key")).toBe("test-public-key");
-    expect(track).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls[0][0]).toBe("/api/inquiry");
+    const body = JSON.parse(fetch.mock.calls[0][1].body);
+    expect(body.email).toBe("visitor@example.com");
+    expect(body.access_key).toBeUndefined();
+    expect(
+      track.mock.calls.filter(([event]) => event === "start_contact"),
+    ).toHaveLength(1);
     expect(track).toHaveBeenCalledWith("submit_contact", {
       page: "/",
       location: "contact_page",
@@ -76,18 +79,50 @@ describe("contact submissions", () => {
       "A test inquiry",
     );
     expect(screen.getByRole("button", { name: "Send message" })).toBeEnabled();
-    expect(track).not.toHaveBeenCalled();
+    expect(track.mock.calls.some(([event]) => event === "submit_contact")).toBe(
+      false,
+    );
   });
   it("offers email fallback without a configured key", async () => {
     vi.stubEnv("NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY", "");
-    const fetch = vi.fn();
+    const fetch = vi.fn().mockResolvedValue({
+      status: 503,
+      ok: false,
+      json: async () => ({ success: false, configured: false }),
+    });
     vi.stubGlobal("fetch", fetch);
     render(<ContactForm />);
     submit();
     expect(await screen.findByRole("alert")).toBeInTheDocument();
-    expect(fetch).not.toHaveBeenCalled();
-    expect(track).not.toHaveBeenCalled();
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(track.mock.calls.some(([event]) => event === "submit_contact")).toBe(
+      false,
+    );
   });
+  it("preserves the configured legacy flow only when the relay is unconfigured", async () => {
+    const fetch = vi
+      .fn()
+      .mockResolvedValueOnce({
+        status: 503,
+        ok: false,
+        json: async () => ({ success: false, configured: false }),
+      })
+      .mockResolvedValueOnce({
+        status: 200,
+        ok: true,
+        json: async () => ({ success: true }),
+      });
+    vi.stubGlobal("fetch", fetch);
+    render(<ContactForm />);
+    submit();
+    expect(await screen.findByText(/Message sent/)).toBeInTheDocument();
+    expect(fetch).toHaveBeenCalledTimes(2);
+    expect(fetch.mock.calls[1][0]).toBe("https://api.web3forms.com/submit");
+    expect(fetch.mock.calls[1][1].body.get("access_key")).toBe(
+      "test-public-key",
+    );
+  });
+
   it("aborts a stalled request and permits retry", async () => {
     vi.useFakeTimers();
     vi.stubGlobal(
@@ -117,6 +152,39 @@ describe("contact submissions", () => {
     submit();
     await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
     expect(screen.queryByText(/Message sent/)).not.toBeInTheDocument();
-    expect(track).not.toHaveBeenCalled();
+    expect(track.mock.calls.some(([event]) => event === "submit_contact")).toBe(
+      false,
+    );
+  });
+
+  it("handles an edge rate-limit response even when it is not JSON", async () => {
+    const json = vi.fn().mockRejectedValue(new SyntaxError("HTML response"));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue({ status: 429, ok: false, json }),
+    );
+    render(<ContactForm />);
+    submit();
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "too many requests",
+    );
+    expect(json).not.toHaveBeenCalled();
+    expect(track).not.toHaveBeenCalledWith("submit_contact", expect.anything());
+  });
+
+  it("keeps the confirmed state when analytics is unavailable", async () => {
+    track.mockImplementation((event) => {
+      if (event === "submit_contact") throw new Error("Analytics unavailable");
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi
+        .fn()
+        .mockResolvedValue({ ok: true, json: async () => ({ success: true }) }),
+    );
+    render(<ContactForm />);
+    submit();
+    expect(await screen.findByText(/Message sent/)).toHaveFocus();
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 });

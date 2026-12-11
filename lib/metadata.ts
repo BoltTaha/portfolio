@@ -5,9 +5,19 @@ export function pageMetadata(
   title: string,
   description: string,
   path: string,
+  options?: {
+    type?: "website" | "article";
+    image?: { url: string; width: number; height: number; alt: string };
+  },
 ): Metadata {
   const fullTitle = path === "/" ? title : `${title} | ${site.name}`;
   const url = path === "/" ? `${site.url}/` : `${site.url}${path}`;
+  const image = options?.image ?? {
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: `${site.name} — ${site.role}`,
+  };
   return {
     title: fullTitle,
     description,
@@ -17,22 +27,15 @@ export function pageMetadata(
       description,
       url,
       siteName: `${site.name} Portfolio`,
-      type: "website",
+      type: options?.type ?? "website",
       locale: "en_US",
-      images: [
-        {
-          url: "/opengraph-image",
-          width: 1200,
-          height: 630,
-          alt: `${site.name} — ${site.role}`,
-        },
-      ],
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/opengraph-image"],
+      images: [image],
     },
   };
 }

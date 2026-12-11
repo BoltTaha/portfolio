@@ -2,9 +2,11 @@ export default function ClientWorkVisual({ slug }: { slug: string }) {
   if (slug !== "basketball-clip-finder") return null;
 
   return (
-    <aside className="example-note">
+    <section className="example-note" id="demo" aria-labelledby="demo-title">
       <p className="eyebrow">Real-game diagnostic output</p>
-      <h2>Ball, hoop, zones, and trajectory evidence in one overlay.</h2>
+      <h2 id="demo-title">
+        Ball, hoop, zones, and trajectory evidence in one overlay.
+      </h2>
       <p>
         This 13-second example shows the computer-vision pipeline inspecting
         real basketball footage. The overlay exposes ball and hoop detections,
@@ -13,10 +15,11 @@ export default function ClientWorkVisual({ slug }: { slug: string }) {
       </p>
       <figure className="mt-6">
         <video
-          className="w-full h-auto rounded-lg border border-line bg-ink"
+          className="w-full h-auto aspect-video rounded-lg border border-line bg-ink"
           controls
           playsInline
-          preload="metadata"
+          preload="none"
+          data-analytics-demo="basketball_demo"
           poster="/client-work/basketball/basketball-detection-poster.webp"
           aria-label="Basketball ball and hoop detection diagnostic video"
         >
@@ -27,8 +30,8 @@ export default function ClientWorkVisual({ slug }: { slug: string }) {
           Your browser does not support the embedded demonstration video.
         </video>
         <figcaption className="font-mono text-xs text-ink-soft mt-3">
-          13-second H.264 diagnostic output · 1080p · approximately 30 FPS ·
-          no audio
+          13-second H.264 diagnostic output · 1080p · approximately 30 FPS · no
+          audio
         </figcaption>
       </figure>
       <p className="mt-5 text-sm text-ink-soft">
@@ -38,6 +41,6 @@ export default function ClientWorkVisual({ slug }: { slug: string }) {
         and miss states, instead of presenting the sample as a formal accuracy
         benchmark.
       </p>
-    </aside>
+    </section>
   );
 }

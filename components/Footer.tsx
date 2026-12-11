@@ -7,11 +7,24 @@ export default function Footer() {
         © {new Date().getFullYear()} {site.name}
       </p>
       <nav aria-label="Footer navigation">
-        <Link href="/projects">Work</Link>
-        <Link href="/services">Services</Link>
-        <Link href="/insights">Insights</Link>
-        <Link href="/about">About</Link>
-        <Link href="/contact">Contact</Link>
+        <Link prefetch={false} href="/projects">
+          Work
+        </Link>
+        <Link prefetch={false} href="/services">
+          Services
+        </Link>
+        <Link prefetch={false} href="/insights">
+          Insights
+        </Link>
+        <Link prefetch={false} href="/about">
+          About
+        </Link>
+        <Link prefetch={false} href="/contact">
+          Contact
+        </Link>
+        <Link prefetch={false} href="/privacy">
+          Privacy
+        </Link>
         <a href="/resume.pdf">Resume</a>
         <a href={`mailto:${site.email}`}>Email</a>
         <a href={site.github} rel="me">

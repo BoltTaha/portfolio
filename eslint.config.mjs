@@ -12,6 +12,7 @@ export default defineConfig([
     "coverage/**",
     "output/**",
     "tmp/**",
+    "job-search/**",
     "next-env.d.ts",
   ]),
 ]);

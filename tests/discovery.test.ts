@@ -10,6 +10,7 @@ import robots from "@/app/robots";
 import { GET } from "@/app/llms.txt/route";
 import { clientCaseStudies } from "@/data/client-work";
 import { clientWorkDiscovery, projectDiscovery } from "@/data/discovery";
+import { analyticsPath } from "@/lib/inquiry";
 import { faqs } from "@/data/faq";
 describe("public discovery contract", () => {
   it("gives every case study a unique canonical and sitemap entry", () => {
@@ -18,6 +19,10 @@ describe("public discovery contract", () => {
     expect(new Set(insights.map((i) => i.slug)).size).toBe(insights.length);
     const urls = sitemap().map((entry) => entry.url);
     expect(new Set(urls).size).toBe(urls.length);
+    for (const url of urls) {
+      const path = new URL(url).pathname;
+      expect(analyticsPath(path)).toBe(path);
+    }
     expect(urls.every((url) => url.startsWith(`${site.url}/`))).toBe(true);
     for (const project of projects) {
       const path = `/projects/${project.slug}`;
@@ -73,20 +78,22 @@ describe("public discovery contract", () => {
     for (const project of priorityProjects) {
       expect(project.metaTitle).toBeTruthy();
       expect(project.metaDescription).toBeTruthy();
-      expect(`${project.metaTitle} | ${site.name}`.length).toBeLessThanOrEqual(70);
+      expect(`${project.metaTitle} | ${site.name}`.length).toBeLessThanOrEqual(
+        70,
+      );
     }
 
-    expect(new Set(priorityProjects.map((project) => project.metaTitle)).size).toBe(
-      priorityProjects.length,
-    );
+    expect(
+      new Set(priorityProjects.map((project) => project.metaTitle)).size,
+    ).toBe(priorityProjects.length);
 
     const basketballInsight = getInsight("basketball-highlight-detection")!;
     const basketballClientWork = clientCaseStudies.find(
       (study) => study.slug === "basketball-clip-finder",
     )!;
-    expect(`${basketballInsight.metaTitle} | ${site.name}`.length).toBeLessThanOrEqual(
-      70,
-    );
+    expect(
+      `${basketballInsight.metaTitle} | ${site.name}`.length,
+    ).toBeLessThanOrEqual(70);
     expect(
       `${basketballClientWork.metaTitle} | ${site.name}`.length,
     ).toBeLessThanOrEqual(70);
