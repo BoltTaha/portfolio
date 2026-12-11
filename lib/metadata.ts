@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/data/site";
+import { professionalProfiles, site } from "@/data/site";
 
 export function pageMetadata(
   title: string,
@@ -53,7 +53,7 @@ export const personSchema = {
     "@type": "Country",
     name: "Pakistan",
   },
-  sameAs: [site.github, site.linkedin, site.upwork],
+  sameAs: professionalProfiles.map(({ url }) => url),
   knowsAbout: [
     "Computer vision",
     "Video intelligence",

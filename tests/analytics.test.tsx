@@ -21,6 +21,7 @@ describe("privacy-conscious analytics", () => {
     ["mailto:bolt.taha.work@gmail.com", "click_contact"],
     ["https://www.linkedin.com/in/bolttaha/", "click_linkedin"],
     ["https://www.upwork.com/freelancers/example", "click_upwork"],
+    ["https://www.threads.com/@bolttaha", "click_threads"],
   ])("classifies %s as %s", (href, expected) => {
     expect(eventForHref(href)).toBe(expected);
   });

@@ -7,7 +7,7 @@ export function ProjectCards({ items }: { items: Project[] }) {
       {items.map((project) => (
         <article key={project.slug} className="project-card">
           <div className="eyebrow">{project.category}</div>
-          <h3 className="font-serif text-[27px] leading-tight">
+          <h3 className="card-heading">
             <Link
               className="card-title-link"
               prefetch={false}

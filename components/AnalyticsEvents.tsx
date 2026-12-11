@@ -18,6 +18,7 @@ const validEvents = new Set<AnalyticsEvent>([
   "click_booking",
   "click_linkedin",
   "click_upwork",
+  "click_threads",
 ]);
 
 function eventLocation(element: HTMLElement): AnalyticsLocation {

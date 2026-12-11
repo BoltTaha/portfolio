@@ -74,7 +74,7 @@ export default async function InsightPage({ params }: Props) {
           <p className="eyebrow">{insight.category}</p>
           <h1>{insight.title}</h1>
           <p>{insight.directAnswer}</p>
-          <p className="font-mono text-xs text-ink-mute mt-6">
+          <p className="byline font-mono text-xs text-ink-mute mt-6">
             By{" "}
             <Link
               className="text-link secondary"

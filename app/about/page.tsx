@@ -1,3 +1,4 @@
+import ProfessionalProfiles from "@/components/ProfessionalProfiles";
 import Image from "next/image";
 import Link from "next/link";
 import Experience from "@/components/Experience";
@@ -111,6 +112,12 @@ export default function AboutPage() {
             </a>
           ))}
         </div>
+      </section>
+      <section className="section" aria-labelledby="profiles-heading">
+        <h2 id="profiles-heading" className="mb-4">
+          Find me online
+        </h2>
+        <ProfessionalProfiles />
       </section>
       <div className="case-cta">
         <h2>Let’s make something useful.</h2>

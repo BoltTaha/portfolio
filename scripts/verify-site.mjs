@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { JSDOM } from "jsdom";
 const base = process.argv[2] ?? "http://127.0.0.1:3000";
 const canonicalBase = "https://muhammadtaha.app";
+const threads = "https://www.threads.com/@bolttaha";
 const normalizeUrl = (value) => new URL(value).href;
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(
@@ -95,6 +96,10 @@ for (const url of urls) {
       if (node["@type"] === "ProfilePage") {
         assert.equal(node.mainEntity["@id"], `${canonicalBase}/#person`);
         assert.match(node.dateModified, /T.*(?:Z|[+-]\d{2}:\d{2})$/);
+      }
+      if (node["@type"] === "Person") {
+        assert.equal(node["@id"], `${canonicalBase}/#person`);
+        assert.ok(node.sameAs.includes(threads), `${path}: Threads identity`);
       }
       if (node["@type"] === "Service")
         assert.equal(node.provider["@id"], `${canonicalBase}/#person`);
@@ -246,6 +251,13 @@ const robots = await (await fetch(`${base}/robots.txt`)).text();
 assert.ok(robots.includes("Allow: /"));
 assert.ok(robots.includes(`${canonicalBase}/sitemap.xml`));
 const llms = await (await fetch(`${base}/llms.txt`)).text();
+assert.ok(llms.includes(`[Threads](${threads})`));
+for (const path of ["/", "/about", "/contact"]) {
+  const doc = documents.get(path);
+  const region = path === "/" ? "footer" : "main";
+  const anchor = doc.querySelector(`${region} a[href="${threads}"][rel="me"]`);
+  assert.equal(anchor?.textContent?.trim(), "Threads", `${path}: Threads link`);
+}
 for (const url of urls.filter((url) => url.includes("/projects/")))
   assert.ok(llms.includes(url));
 for (const url of urls.filter((url) => url.includes("/client-work/")))

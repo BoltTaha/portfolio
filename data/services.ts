@@ -62,6 +62,11 @@ export const services: ServiceOffer[] = [
           "Compare exported events against a manually labeled set and report missed baskets and extra clips separately. Include clips from games that were not used to tune the system.",
       },
       {
+        question: "What can I do with the exported clips?",
+        answer:
+          "Coaches can review scoring plays, and video teams can use timestamps to match clips to games. If you need an app integration, we can agree on clip names and the timestamp format before the pilot.",
+      },
+      {
         question: "What does a pilot cost?",
         answer:
           "Pricing depends on the number of camera setups, event types and review requirements. Share the footage format and desired output so we can define a first milestone and quote its scope.",

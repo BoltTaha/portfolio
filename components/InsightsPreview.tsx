@@ -17,7 +17,7 @@ export default function InsightsPreview() {
         {insights.slice(0, 3).map((insight) => (
           <article className="project-card" key={insight.slug}>
             <p className="eyebrow">{insight.category}</p>
-            <h3 className="font-serif text-2xl leading-tight">
+            <h3 className="card-heading">
               <Link
                 className="card-title-link"
                 prefetch={false}

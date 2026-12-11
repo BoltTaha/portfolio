@@ -1,3 +1,4 @@
+import ProfessionalProfiles from "@/components/ProfessionalProfiles";
 import Link from "next/link";
 import { site } from "@/data/site";
 export default function Footer() {
@@ -27,16 +28,8 @@ export default function Footer() {
         </Link>
         <a href="/resume.pdf">Resume</a>
         <a href={`mailto:${site.email}`}>Email</a>
-        <a href={site.github} rel="me">
-          GitHub
-        </a>
-        <a href={site.linkedin} rel="me">
-          LinkedIn
-        </a>
-        <a href={site.upwork} rel="me">
-          Upwork
-        </a>
       </nav>
+      <ProfessionalProfiles label="Footer profiles" />
     </footer>
   );
 }

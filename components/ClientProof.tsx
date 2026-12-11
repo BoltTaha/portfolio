@@ -21,9 +21,7 @@ export default function ClientProof() {
         {clientCaseStudies.map((study) => (
           <article className="project-card" key={study.slug}>
             <p className="eyebrow">{study.category}</p>
-            <h3 className="font-serif text-[27px] leading-tight">
-              {study.title}
-            </h3>
+            <h3 className="card-heading">{study.title}</h3>
             <p className="text-ink-soft mt-3">{study.summary}</p>
             {study.slug === "basketball-clip-finder" && (
               <figure className="mt-4 mb-2 border-l-2 border-line-strong pl-3">
