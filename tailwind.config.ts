@@ -42,8 +42,8 @@ const config: Config = {
         wrap: "67.5rem",
       },
       fontSize: {
-        xs: ["0.8125rem", "1.5"],
-        sm: ["0.9375rem", "1.5"],
+        xs: ["0.875rem", "1.5"],
+        sm: ["1rem", "1.5"],
       },
       borderRadius: {
         pill: "999px",

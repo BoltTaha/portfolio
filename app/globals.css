@@ -12,6 +12,7 @@
     --type-hero: clamp(2.125rem, 1.56rem + 3.1vw, 4.375rem);
     --type-reading: clamp(1.1875rem, 1.125rem + 0.2vw, 1.25rem);
     --type-quote: clamp(1.1875rem, 1.11rem + 0.26vw, 1.25rem);
+    --type-role: clamp(1.1875rem, 1.08rem + 0.35vw, 1.3125rem);
     --section-space: clamp(2.75rem, 1.95rem + 2.25vw, 4.625rem);
   }
   body {
@@ -33,7 +34,7 @@
     padding-inline: clamp(1.125rem, 0.75rem + 2.1vw, 2.5rem);
   }
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.08em] text-clay-deep mb-3;
+    @apply font-mono text-xs uppercase tracking-[0.065em] text-clay-deep mb-3;
   }
   .section {
     @apply border-b border-line;
@@ -92,7 +93,9 @@
     margin-bottom: 0.375rem;
   }
   .hero-role {
-    font-size: 1rem;
+    @apply text-ink;
+    font-size: var(--type-role);
+    line-height: 1.4;
   }
   .hero h1,
   .page-intro h1 {
@@ -292,8 +295,7 @@
     grid-template-columns: auto minmax(0, 1fr);
   }
   .site-footer nav {
-    @apply flex flex-wrap gap-x-5 gap-y-1 text-ink-soft;
-    font-size: 1rem;
+    @apply flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-soft;
   }
   .site-footer nav a {
     @apply inline-flex items-center py-1 hover:text-ink;
@@ -468,6 +470,7 @@
   }
   .workflow-steps li {
     @apply rounded-lg bg-surface px-3 py-2 text-sm text-ink-soft;
+    min-width: 0;
   }
   .workflow-steps li:not(:last-child)::after {
     content: " →";

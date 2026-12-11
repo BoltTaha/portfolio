@@ -18,7 +18,7 @@ export default function Hero() {
         />
         <div>
           <p className="eyebrow">Muhammad Taha / BoltTaha</p>
-          <p className="hero-role text-ink-soft">{site.role}</p>
+          <p className="hero-role">{site.role}</p>
         </div>
       </div>
       <h1>
