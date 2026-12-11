@@ -109,6 +109,8 @@ describe("public discovery contract", () => {
     insights.forEach((insight) =>
       expect(text).toContain(`${site.url}/insights/${insight.slug}`),
     );
+    expect(text).toContain(`[Threads](${site.threads})`);
+    expect(personSchema.sameAs).toContain(site.threads);
     expect(robots().sitemap).toBe(`${site.url}/sitemap.xml`);
   });
   it("uses the new portrait and does not label a current student as an alumnus", () => {

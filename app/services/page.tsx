@@ -42,7 +42,7 @@ export default function ServicesPage() {
       <section className="project-grid" aria-label="AI engineering services">
         {services.map((service) => (
           <article key={service.slug} className="project-card">
-            <h2 className="font-serif text-[27px] leading-tight">
+            <h2 className="card-heading">
               <Link
                 className="card-title-link"
                 href={`/services/${service.slug}`}

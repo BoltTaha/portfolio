@@ -10,5 +10,13 @@ export const site = {
   github: "https://github.com/BoltTaha",
   linkedin: "https://www.linkedin.com/in/bolttaha/",
   upwork: "https://www.upwork.com/freelancers/~01841c07c5ecaeebaf",
-  updated: "2026-10-24T22:33:06+05:00",
+  threads: "https://www.threads.com/@bolttaha",
+  updated: "2026-12-12T03:36:00+05:00",
 } as const;
+
+export const professionalProfiles = [
+  { name: "GitHub", url: site.github },
+  { name: "LinkedIn", url: site.linkedin },
+  { name: "Upwork", url: site.upwork },
+  { name: "Threads", url: site.threads },
+] as const;

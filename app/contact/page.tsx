@@ -1,3 +1,4 @@
+import ProfessionalProfiles from "@/components/ProfessionalProfiles";
 import ContactForm from "@/components/ContactForm";
 import { getBookingUrl } from "@/lib/booking";
 import JsonLd from "@/components/JsonLd";
@@ -78,15 +79,7 @@ export default function ContactPage() {
                 Book a discovery call
               </a>
             )}
-            <a className="text-link" href={site.github} rel="me">
-              GitHub ↗
-            </a>
-            <a className="text-link" href={site.linkedin} rel="me">
-              LinkedIn ↗
-            </a>
-            <a className="text-link" href={site.upwork} rel="me">
-              Upwork ↗
-            </a>
+            <ProfessionalProfiles className="flex flex-col items-start gap-1" />
             <a className="text-link" href="/resume.pdf">
               Resume ↗
             </a>

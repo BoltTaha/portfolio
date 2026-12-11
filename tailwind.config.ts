@@ -39,7 +39,11 @@ const config: Config = {
         ],
       },
       maxWidth: {
-        wrap: "980px",
+        wrap: "67.5rem",
+      },
+      fontSize: {
+        xs: ["0.8125rem", "1.5"],
+        sm: ["0.9375rem", "1.5"],
       },
       borderRadius: {
         pill: "999px",

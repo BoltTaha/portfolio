@@ -48,7 +48,7 @@ export default function InsightsPage() {
         {insights.map((insight) => (
           <article className="project-card" key={insight.slug}>
             <p className="eyebrow">{insight.category}</p>
-            <h2 className="font-serif text-[27px] leading-tight">
+            <h2 className="card-heading">
               <Link
                 className="card-title-link"
                 prefetch={false}

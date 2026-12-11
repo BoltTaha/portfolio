@@ -2,14 +2,12 @@ import { testimonials } from "@/data/testimonials";
 
 export default function Testimonials() {
   return (
-    <section id="testimonials" className="py-[70px] border-b border-line">
+    <section id="testimonials" className="section">
       <div className="mb-10">
         <div className="font-mono text-xs tracking-[0.08em] uppercase text-clay-deep mb-[10px]">
           client feedback
         </div>
-        <h2 className="font-serif text-[32px] font-medium tracking-[-0.01em]">
-          What clients say
-        </h2>
+        <h2>What clients say</h2>
       </div>
 
       <div className="grid grid-cols-2 max-[820px]:grid-cols-1 gap-5">
@@ -24,10 +22,10 @@ export default function Testimonials() {
             >
               {"★".repeat(t.rating)}
             </div>
-            <p className="flex-1 font-serif italic text-[17px] leading-snug text-ink mb-4">
+            <p className="flex-1 font-serif italic text-lg leading-snug text-ink mb-4">
               &ldquo;{t.quote}&rdquo;
             </p>
-            <div className="font-mono text-[11px] uppercase tracking-[0.06em] text-ink-mute">
+            <div className="font-mono text-xs uppercase tracking-[0.06em] text-ink-mute">
               {t.author && <>{t.author} · </>}
               {t.source}
               {t.date && <> · {t.date}</>}

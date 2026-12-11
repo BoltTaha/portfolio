@@ -12,7 +12,8 @@ export type AnalyticsEvent =
   | "click_case_study"
   | "click_booking"
   | "click_linkedin"
-  | "click_upwork";
+  | "click_upwork"
+  | "click_threads";
 
 export type AnalyticsLocation =
   | "nav"
@@ -65,6 +66,7 @@ export function eventForHref(href: string): AnalyticsEvent | null {
   if (hostname === "github.com") return "click_github";
   if (hostname === "linkedin.com") return "click_linkedin";
   if (hostname === "upwork.com") return "click_upwork";
+  if (hostname === "threads.com") return "click_threads";
   if (url.origin === site.url && pathname === "/resume.pdf")
     return "click_resume";
   if (url.origin === site.url && pathname === "/contact")
