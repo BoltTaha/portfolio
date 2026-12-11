@@ -1,3 +1,5 @@
+import { contactHref, topicForPath } from "@/lib/inquiry";
+import { socialImage } from "@/data/social";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects, getProject, repoUrl, sourceUrl } from "@/data/projects";
@@ -21,12 +23,15 @@ export async function generateMetadata({ params }: Props) {
         project.metaTitle ?? project.title,
         project.metaDescription ?? project.summary,
         `/projects/${project.slug}`,
+        { image: socialImage(project.slug) },
       )
     : {};
 }
 export default async function ProjectPage({ params }: Props) {
   const project = getProject((await params).slug);
   if (!project) notFound();
+  const inquiry = contactHref(topicForPath(`/projects/${project.slug}`));
+  const preview = socialImage(project.slug);
   const schema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -34,11 +39,12 @@ export default async function ProjectPage({ params }: Props) {
     headline: project.title,
     url: `${site.url}/projects/${project.slug}`,
     description: project.summary,
+    ...(preview ? { image: `${site.url}${preview.url}` } : {}),
     author: { "@id": `${site.url}/#person` },
     creator: { "@id": `${site.url}/#person` },
     mainEntityOfPage: `${site.url}/projects/${project.slug}`,
     isPartOf: { "@id": `${site.url}/#website` },
-    dateModified: site.updated,
+    ...(project.updated ? { dateModified: project.updated } : {}),
     keywords: project.stack.join(", "),
     about: {
       "@type": "SoftwareSourceCode",
@@ -107,7 +113,11 @@ export default async function ProjectPage({ params }: Props) {
               </a>
             </>
           ) : (
-            <Link className="button solid" href="/contact">
+            <Link
+              className="button solid"
+              href={inquiry}
+              data-analytics-action="project_inquiry"
+            >
               Discuss a similar system
             </Link>
           )}
@@ -240,7 +250,11 @@ export default async function ProjectPage({ params }: Props) {
         <p className="text-ink-soft my-4">
           Tell me about the workflow, the constraints, and the result you need.
         </p>
-        <Link className="button" href="/contact">
+        <Link
+          className="button"
+          href={inquiry}
+          data-analytics-action="project_inquiry"
+        >
           Get in touch →
         </Link>
       </aside>

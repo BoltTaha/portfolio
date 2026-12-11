@@ -1,6 +1,12 @@
 import Link from "next/link";
 const groups = [
   {
+    title: "Computer vision & edge AI",
+    skills: "Python · OpenCV · YOLO · ONNX Runtime · object tracking",
+    slug: "autonomous-driving-edge-perception",
+    project: "Raspberry Pi road perception",
+  },
+  {
     title: "LLM tools, RAG & context systems",
     skills: "Python · FastAPI · PostgreSQL · MCP · Graph-RAG · AST parsing",
     slug: "rabt-codebase-graphrag",

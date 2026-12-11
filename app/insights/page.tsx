@@ -49,18 +49,19 @@ export default function InsightsPage() {
           <article className="project-card" key={insight.slug}>
             <p className="eyebrow">{insight.category}</p>
             <h2 className="font-serif text-[27px] leading-tight">
-              <Link href={`/insights/${insight.slug}`}>{insight.title}</Link>
+              <Link
+                className="card-title-link"
+                prefetch={false}
+                href={`/insights/${insight.slug}`}
+              >
+                {insight.title}
+              </Link>
             </h2>
             <p className="text-ink-soft mt-4 mb-5">{insight.description}</p>
-            <p className="font-mono text-xs text-ink-mute mb-5">
-              {insight.readingTime} · Published {insight.published}
+            <p className="mt-auto font-mono text-xs text-ink-mute">
+              {insight.readingTime} · Published{" "}
+              <time dateTime={insight.published}>{insight.published}</time>
             </p>
-            <Link
-              className="text-link mt-auto"
-              href={`/insights/${insight.slug}`}
-            >
-              Read the article →
-            </Link>
           </article>
         ))}
       </section>

@@ -38,3 +38,22 @@ jobs:
         run: npm run build
         env:
           NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY: ${{ secrets.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY }}
+
+      - name: Verify rendered public routes
+        run: |
+          npm start -- -H 127.0.0.1 -p 3017 > "${RUNNER_TEMP}/portfolio-start.log" 2>&1 &
+          server=$!
+          trap 'kill "$server" || true' EXIT
+          ready=false
+          for attempt in {1..30}; do
+            if curl --fail --silent http://127.0.0.1:3017/robots.txt > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 1
+          done
+          if [ "$ready" != true ]; then
+            cat "${RUNNER_TEMP}/portfolio-start.log"
+            exit 1
+          fi
+          npm run verify:site -- http://127.0.0.1:3017

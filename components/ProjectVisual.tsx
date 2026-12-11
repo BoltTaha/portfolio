@@ -27,9 +27,11 @@ export default function ProjectVisual({ slug }: { slug: string }) {
     ];
 
     return (
-      <aside className="example-note">
+      <section aria-labelledby="project-evidence" className="example-note">
         <p className="eyebrow">Current system evidence</p>
-        <h2>From camera streams to reviewable safety events.</h2>
+        <h2 id="project-evidence">
+          From camera streams to reviewable safety events.
+        </h2>
         <p>
           SafeSight is an active personal computer-vision project, not a
           certified safety product. The first video shows the current
@@ -42,8 +44,10 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             className="w-full h-auto rounded-lg border border-line bg-ink"
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             poster="/projects/safesight/safesight-multi-camera-poster.webp"
+            data-analytics-demo="safety_demo"
+            style={{ aspectRatio: "1352/720" }}
             aria-label="SafeSight multi-camera industrial safety monitoring demonstration"
           >
             <source
@@ -98,11 +102,12 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             {auditVideos.map((video) => (
               <figure key={video.src}>
                 <video
-                  className="w-full h-auto rounded-lg border border-line bg-ink"
                   controls
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   poster={video.poster}
+                  className="w-full h-auto aspect-video rounded-lg border border-line bg-ink"
+                  data-analytics-demo="safety_demo"
                   aria-label={video.title}
                 >
                   <source src={video.src} type="video/mp4" />
@@ -120,22 +125,24 @@ export default function ProjectVisual({ slug }: { slug: string }) {
               </figure>
             ))}
           </div>
-          <p className="mt-6 rounded-lg border border-line bg-paper/50 p-4 text-sm text-ink-soft">
+          <p className="mt-6 rounded-lg border border-line bg-bg/50 p-4 text-sm text-ink-soft">
             <strong className="text-ink">Evidence note.</strong> These are
             demonstration outputs on evaluation footage. They show current
             behavior and failure conditions; they do not establish performance
             on a customer site.
           </p>
         </div>
-      </aside>
+      </section>
     );
   }
 
   if (slug === "boardlens-pcb-aoi") {
     return (
-      <aside className="example-note">
+      <section aria-labelledby="project-evidence" className="example-note">
         <p className="eyebrow">Verified visual evidence</p>
-        <h2>Dataset labels and model evidence, kept separate.</h2>
+        <h2 id="project-evidence">
+          Dataset labels and model evidence, kept separate.
+        </h2>
         <p>
           The primary visual shows genuine VisA PCB anomaly samples alongside
           their dataset-provided binary masks and overlays. These white mask
@@ -150,7 +157,6 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             height={1770}
             sizes="(max-width: 900px) 92vw, 880px"
             className="rounded-lg w-full h-auto border border-line"
-            priority
           />
           <figcaption className="font-mono text-xs text-ink-soft mt-3">
             VisA dataset evidence: source anomalies, binary ground-truth masks,
@@ -182,14 +188,16 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             </figcaption>
           </figure>
         </div>
-      </aside>
+      </section>
     );
   }
   if (slug === "autonomous-driving-edge-perception") {
     return (
-      <aside className="example-note">
+      <section aria-labelledby="project-evidence" className="example-note">
         <p className="eyebrow">Raspberry Pi deployment update</p>
-        <h2>The same perception pipeline, measured on edge hardware.</h2>
+        <h2 id="project-evidence">
+          The same perception pipeline, measured on edge hardware.
+        </h2>
         <p>
           I deployed the pipeline to a Raspberry Pi 4B using ONNX Runtime CPU
           inference. This silent video is the actual annotated output from a
@@ -201,8 +209,10 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             className="w-full h-auto rounded-lg border border-line bg-ink"
             controls
             playsInline
-            preload="metadata"
+            preload="none"
             poster="/projects/autonomous-driving/raspberry-pi-benchmark-poster.webp"
+            data-analytics-demo="road_demo"
+            style={{ aspectRatio: "16/9" }}
             aria-label="Road-perception pipeline benchmarked on a Raspberry Pi 4B"
           >
             <source
@@ -242,7 +252,7 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             <dd className="font-serif text-2xl mt-1">38.9°C</dd>
           </div>
         </dl>
-        <p className="mt-6 rounded-lg border border-line bg-paper/50 p-4 text-sm text-ink-soft">
+        <p className="mt-6 rounded-lg border border-line bg-bg/50 p-4 text-sm text-ink-soft">
           <strong className="text-ink">
             Playback and processing are different.
           </strong>{" "}
@@ -269,14 +279,14 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             one-logical-CPU x86 environment.
           </p>
         </div>
-      </aside>
+      </section>
     );
   }
   if (slug === "local-document-deid") {
     return (
-      <aside className="example-note">
+      <section aria-labelledby="project-evidence" className="example-note">
         <p className="eyebrow">Review workflow</p>
-        <h2>Local review before approved export.</h2>
+        <h2 id="project-evidence">Local review before approved export.</h2>
         <p>
           The demo pack uses synthetic files to show the privacy workflow: local
           upload, extracted source text, human review, manual correction, and
@@ -320,14 +330,14 @@ export default function ProjectVisual({ slug }: { slug: string }) {
             </figure>
           ))}
         </div>
-      </aside>
+      </section>
     );
   }
   if (slug !== "automated-color-grading") return null;
   return (
-    <aside className="example-note">
+    <section aria-labelledby="project-evidence" className="example-note">
       <p className="eyebrow">From the repository</p>
-      <h2>A real color-transfer example.</h2>
+      <h2 id="project-evidence">A real color-transfer example.</h2>
       <p>
         The committed example transfers a warmer reference look to an overcast
         city scene. These images are resized copies of the original target and
@@ -384,6 +394,6 @@ export default function ProjectVisual({ slug }: { slug: string }) {
           Processed output source ↗
         </a>
       </div>
-    </aside>
+    </section>
   );
 }

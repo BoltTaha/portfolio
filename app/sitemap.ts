@@ -5,23 +5,31 @@ import { services } from "@/data/services";
 import { insights } from "@/data/insights";
 import { site } from "@/data/site";
 export default function sitemap(): MetadataRoute.Sitemap {
-  const stablePages = [
+  const pages = [
     "/",
     "/about",
     "/contact",
+    "/privacy",
     "/projects",
     "/services",
     "/insights",
-    ...services.map((service) => `/services/${service.slug}`),
-    ...clientCaseStudies.map((study) => `/client-work/${study.slug}`),
-    ...projects.map((p) => `/projects/${p.slug}`),
-  ].map((path) => ({
-    url: path === "/" ? `${site.url}/` : `${site.url}${path}`,
-    lastModified: site.updated,
-  }));
-
+  ];
   return [
-    ...stablePages,
+    ...pages.map((path) => ({
+      url: `${site.url}${path}`,
+      ...(path === "/about" ? { lastModified: site.updated } : {}),
+    })),
+    ...services.map((service) => ({
+      url: `${site.url}/services/${service.slug}`,
+    })),
+    ...clientCaseStudies.map((study) => ({
+      url: `${site.url}/client-work/${study.slug}`,
+      lastModified: study.updated,
+    })),
+    ...projects.map((project) => ({
+      url: `${site.url}/projects/${project.slug}`,
+      lastModified: project.updated,
+    })),
     ...insights.map((insight) => ({
       url: `${site.url}/insights/${insight.slug}`,
       lastModified: insight.updated,

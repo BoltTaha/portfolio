@@ -40,15 +40,37 @@ export default function ProjectsPage() {
           evidence-status note.
         </p>
       </header>
+      <section id="client-work" className="section">
+        <p className="eyebrow">Professional experience</p>
+        <h2 className="mb-4">Client work, in context.</h2>
+        <p className="section-intro">
+          See what clients needed, what I delivered, and how their teams used
+          it.
+        </p>
+        <div className="client-list">
+          {clientWork.map((work) => (
+            <article key={work.title}>
+              <p className="eyebrow">{work.context}</p>
+              <h3>{work.title}</h3>
+              <p>{work.summary}</p>
+              {"href" in work && work.href ? (
+                <Link className="text-link inline-block mt-4" href={work.href}>
+                  Read professional case study →
+                </Link>
+              ) : null}
+            </article>
+          ))}
+        </div>
+      </section>
       <section aria-labelledby="public-projects-title">
-        <h2 id="public-projects-title" className="sr-only">
-          Project case studies
+        <h2 id="public-projects-title" className="mt-12 mb-5">
+          Independent projects and coursework
         </h2>
         <ProjectCards items={projects} />
       </section>
       <section id="github-coverage" className="section">
         <p className="eyebrow">GitHub coverage</p>
-        <h2 className="mb-4">Curated, not inflated.</h2>
+        <h2 className="mb-4">More source code on GitHub.</h2>
         <p className="section-intro">
           My GitHub account contains a broader mix of portfolio projects,
           coursework, experiments, and learning repositories. This portfolio
@@ -76,29 +98,6 @@ export default function ProjectsPage() {
               stronger, more relevant evidence.
             </p>
           </article>
-        </div>
-      </section>
-      <section id="client-work" className="section">
-        <p className="eyebrow">Professional experience</p>
-        <h2 className="mb-4">Client work, in context.</h2>
-        <p className="section-intro">
-          These summaries come from my existing public portfolio. Client
-          implementations are separate from the public-source case studies
-          above.
-        </p>
-        <div className="client-list">
-          {clientWork.map((work) => (
-            <article key={work.title}>
-              <p className="eyebrow">{work.context}</p>
-              <h3>{work.title}</h3>
-              <p>{work.summary}</p>
-              {"href" in work && work.href ? (
-                <Link className="text-link inline-block mt-4" href={work.href}>
-                  Read professional case study →
-                </Link>
-              ) : null}
-            </article>
-          ))}
         </div>
       </section>
     </main>

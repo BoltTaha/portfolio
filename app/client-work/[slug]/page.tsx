@@ -1,3 +1,5 @@
+import { contactHref } from "@/lib/inquiry";
+import { socialImage } from "@/data/social";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
@@ -25,6 +27,7 @@ export async function generateMetadata({ params }: PageProps) {
     study.metaTitle ?? `${study.title} client case study`,
     study.metaDescription ?? study.summary,
     `/client-work/${study.slug}`,
+    { image: socialImage(study.slug), type: "article" },
   );
 }
 
@@ -34,6 +37,9 @@ export default async function ClientWorkPage({ params }: PageProps) {
   const { slug } = await params;
   const study = getClientCaseStudy(slug);
   if (!study) notFound();
+  const basketball = study.slug === "basketball-clip-finder";
+  const inquiry = contactHref(basketball ? "basketball" : "documents");
+  const preview = socialImage(study.slug);
 
   return (
     <main id="main-content" className="page-wrap">
@@ -44,10 +50,11 @@ export default async function ClientWorkPage({ params }: PageProps) {
           headline: `${study.title} client case study`,
           description: study.directAnswer,
           author: { "@id": `${site.url}/#person` },
-          publisher: { "@id": `${site.url}/#website` },
+          publisher: { "@id": `${site.url}/#person` },
           about: study.stack,
           mainEntityOfPage: `${site.url}/client-work/${study.slug}`,
-          dateModified: site.updated,
+          dateModified: study.updated,
+          image: `${site.url}${preview?.url ?? "/opengraph-image"}`,
           isPartOf: { "@id": `${site.url}/#website` },
         }}
       />
@@ -75,6 +82,20 @@ export default async function ClientWorkPage({ params }: PageProps) {
           <em>{study.clientContext}</em>
         </h1>
         <p>{study.directAnswer}</p>
+        <div className="flex flex-wrap gap-3 mt-6">
+          <Link
+            className="button solid"
+            href={inquiry}
+            data-analytics-action="project_inquiry"
+          >
+            Discuss a similar project
+          </Link>
+          {basketball && (
+            <Link className="button" href="#demo">
+              See the demo
+            </Link>
+          )}
+        </div>
       </header>
 
       <dl className="case-facts">
@@ -92,6 +113,23 @@ export default async function ClientWorkPage({ params }: PageProps) {
         </div>
       </dl>
 
+      <section className="case-summary" aria-labelledby="delivery-workflow">
+        <h2 id="delivery-workflow">From input to delivery</h2>
+        <ol className="workflow-steps">
+          {study.workflow.map((step) => (
+            <li key={step}>{step}</li>
+          ))}
+        </ol>
+        <p>{study.outcomes[0]}</p>
+        {basketball && (
+          <a className="text-link inline-block mt-3" href="#demo">
+            Watch the diagnostic clip{" "}
+            <span className="link-arrow" aria-hidden="true">
+              →
+            </span>
+          </a>
+        )}
+      </section>
       <ClientWorkVisual slug={study.slug} />
 
       <article className="case-body">
@@ -146,12 +184,13 @@ export default async function ClientWorkPage({ params }: PageProps) {
         </section>
 
         <section>
-          <h2>Questions this work answers</h2>
-          <ul>
-            {study.searchQuestions.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <h2>Practical questions</h2>
+          {study.questions.map(({ question, answer }) => (
+            <div key={question}>
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </div>
+          ))}
         </section>
 
         <RelatedDiscovery links={clientWorkDiscovery[study.slug] ?? []} />
@@ -160,15 +199,26 @@ export default async function ClientWorkPage({ params }: PageProps) {
       <div className="case-cta">
         <h2>Need a similar AI system?</h2>
         <p className="text-ink-soft mt-3 max-w-[620px]">
-          I can help with computer vision, OCR preprocessing, LLM workflows,
-          backend services, and production automation.
+          Share an input example you have permission to disclose, the result you
+          need, and who will review it.
         </p>
         <div className="flex flex-wrap gap-3 mt-5">
-          <Link className="button solid" href="/contact">
+          <Link
+            className="button solid"
+            href={inquiry}
+            data-analytics-action="project_inquiry"
+          >
             Contact Muhammad Taha
           </Link>
-          <Link className="button" href="/projects">
-            See more work
+          <Link
+            className="button"
+            href={
+              basketball
+                ? "/services/basketball-video-analytics"
+                : "/services/document-ai-engineer"
+            }
+          >
+            Explore the service
           </Link>
         </div>
       </div>

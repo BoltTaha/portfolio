@@ -6,6 +6,7 @@ export interface Project {
   slug: string;
   title: string;
   metaTitle?: string;
+  updated?: string;
   metaDescription?: string;
   category: string;
   summary: string;
@@ -43,6 +44,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: "safesight-ppe-monitoring",
+    updated: "2026-11-26",
     title: "SafeSight — PPE Compliance Monitoring",
     metaTitle: "PPE Detection and Safety Monitoring | SafeSight",
     metaDescription:

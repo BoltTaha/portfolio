@@ -35,31 +35,30 @@ export default function ServicesPage() {
         </h1>
         <p>
           Start with video analytics, object tracking, edge deployment, and
-          industrial inspection. Supporting services cover Document AI, RAG,
-          AI agents, Text-to-SQL, and local document privacy workflows.
+          industrial inspection. Supporting services cover Document AI, RAG, AI
+          agents, Text-to-SQL, and local document privacy workflows.
         </p>
       </header>
       <section className="project-grid" aria-label="AI engineering services">
         {services.map((service) => (
           <article key={service.slug} className="project-card">
-            <p className="eyebrow">{service.shortTitle}</p>
             <h2 className="font-serif text-[27px] leading-tight">
-              <Link href={`/services/${service.slug}`}>{service.title}</Link>
+              <Link
+                className="card-title-link"
+                href={`/services/${service.slug}`}
+                prefetch={false}
+              >
+                {service.title}
+              </Link>
             </h2>
             <p className="text-ink-soft mt-4 mb-5">{service.directAnswer}</p>
-            <div className="flex flex-wrap gap-2 mb-5">
+            <div className="flex flex-wrap gap-2 mt-auto">
               {service.stack.slice(0, 5).map((item) => (
                 <span className="tag" key={item}>
                   {item}
                 </span>
               ))}
             </div>
-            <Link
-              className="text-link mt-auto"
-              href={`/services/${service.slug}`}
-            >
-              Read the offer →
-            </Link>
           </article>
         ))}
       </section>

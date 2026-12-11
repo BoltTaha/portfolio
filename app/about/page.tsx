@@ -44,8 +44,8 @@ export default function AboutPage() {
           focused on object detection, tracking, event verification, industrial
           inspection, and edge deployment. I build systems for messy real-world
           inputs such as game footage, road video, manufacturing images, and
-          large document collections. I am based in Pakistan and completing a
-          BS in Computer Science at FAST-NUCES.
+          large document collections. I am based in Pakistan and completing a BS
+          in Computer Science at FAST-NUCES.
         </p>
       </header>
       <section className="section pt-0">
@@ -72,6 +72,10 @@ export default function AboutPage() {
           </p>
           <Link className="text-link" href="/projects">
             Explore the project evidence →
+          </Link>
+          {" · "}
+          <Link className="text-link" href="/services/computer-vision-engineer">
+            Computer vision services
           </Link>
         </div>
       </section>

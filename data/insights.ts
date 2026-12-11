@@ -79,7 +79,8 @@ export const insights: Insight[] = [
     ],
     questions: [
       {
-        question: "Can computer vision automatically create basketball highlight clips?",
+        question:
+          "Can computer vision automatically create basketball highlight clips?",
         answer:
           "Yes. A system can detect likely made baskets and export clips around each timestamp. Accuracy depends on footage quality and arena variation, so practical systems also include confidence thresholds and a quick false-positive review workflow.",
       },
@@ -95,8 +96,8 @@ export const insights: Insight[] = [
         href: "/client-work/basketball-clip-finder",
       },
       {
-        label: "Computer vision engineering service",
-        href: "/services/computer-vision-engineer",
+        label: "Basketball video analytics service",
+        href: "/services/basketball-video-analytics",
       },
     ],
   },
@@ -157,7 +158,8 @@ export const insights: Insight[] = [
     ],
     questions: [
       {
-        question: "What should a scanned-document preprocessing pipeline correct?",
+        question:
+          "What should a scanned-document preprocessing pipeline correct?",
         answer:
           "Common stages include orientation, deskewing, border cleanup, denoising, illumination normalization, contrast improvement, and carefully tuned thresholding. The correct stages depend on the scan collection and downstream task.",
       },
@@ -235,7 +237,8 @@ export const insights: Insight[] = [
     ],
     questions: [
       {
-        question: "Is read-only database access enough for a text-to-SQL assistant?",
+        question:
+          "Is read-only database access enough for a text-to-SQL assistant?",
         answer:
           "No. Read-only access prevents many mutations, but costly queries, unauthorized rows, sensitive columns, unsafe functions, and incorrect analysis still require separate validation, authorization, and resource controls.",
       },

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { contactHref, topicForPath } from "@/lib/inquiry";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
@@ -74,16 +75,35 @@ export default async function InsightPage({ params }: Props) {
           <h1>{insight.title}</h1>
           <p>{insight.directAnswer}</p>
           <p className="font-mono text-xs text-ink-mute mt-6">
-            By {site.name} · {insight.readingTime} · Updated {insight.updated}
+            By{" "}
+            <Link
+              className="text-link secondary"
+              prefetch={false}
+              href="/about"
+            >
+              {site.name}
+            </Link>{" "}
+            · {insight.readingTime} ·{" "}
+            {insight.updated === insight.published ? "Published" : "Updated"}{" "}
+            <time dateTime={insight.updated}>{insight.updated}</time>
           </p>
         </header>
 
+        <nav aria-label="In this article" className="reading-index">
+          <p className="eyebrow">In this article</p>
+          <ol>
+            {insight.sections.map(({ heading }, index) => (
+              <li key={heading}>
+                <a href={`#section-${index + 1}`} className="text-link">
+                  {heading}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
         <div className="case-body">
           {insight.sections.map((section, index) => (
-            <section key={section.heading}>
-              <p className="eyebrow">
-                {String(index + 1).padStart(2, "0")} / Analysis
-              </p>
+            <section key={section.heading} id={`section-${index + 1}`}>
               <h2>{section.heading}</h2>
               {section.paragraphs.map((paragraph) => (
                 <p key={paragraph}>{paragraph}</p>
@@ -129,7 +149,11 @@ export default async function InsightPage({ params }: Props) {
           Share the workflow, sample inputs, current failure points, and the
           result your team needs. I will suggest a practical first milestone.
         </p>
-        <Link className="button solid" href="/contact">
+        <Link
+          className="button solid"
+          href={contactHref(topicForPath(`/insights/${insight.slug}`))}
+          data-analytics-action="project_inquiry"
+        >
           Discuss your project
         </Link>
       </aside>

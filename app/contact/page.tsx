@@ -1,13 +1,15 @@
 import ContactForm from "@/components/ContactForm";
+import { getBookingUrl } from "@/lib/booking";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/data/site";
 import { pageMetadata } from "@/lib/metadata";
 export const metadata = pageMetadata(
   "Contact",
-  "Contact Muhammad Taha about AI applications, backend engineering, document processing, or a software engineering role. Email and professional profile links.",
+  "Discuss a computer vision, sports video, industrial inspection, or document processing project with Muhammad Taha. Send a project inquiry or email directly.",
   "/contact",
 );
 export default function ContactPage() {
+  const booking = getBookingUrl(process.env.PORTFOLIO_BOOKING_URL);
   return (
     <main id="main-content" className="page-wrap">
       <JsonLd
@@ -37,7 +39,25 @@ export default function ContactPage() {
         </p>
       </header>
       <div className="contact-grid">
-        <section aria-label="Send a message" className="contact-panel">
+        <section
+          aria-label="Send a message"
+          className="contact-panel"
+          id="inquiry"
+        >
+          <h2 className="font-serif text-2xl mb-3">Tell me what you need</h2>
+          <p className="mb-5 text-ink-soft">
+            I’ll review the workflow and suggest what a first milestone could
+            prove.
+          </p>
+          <noscript>
+            <p className="mb-5">
+              Send your project inquiry by{" "}
+              <a className="text-link" href={`mailto:${site.email}`}>
+                email
+              </a>
+              .
+            </p>
+          </noscript>
           <ContactForm analyticsLocation="contact_page" />
         </section>
         <aside>
@@ -48,6 +68,16 @@ export default function ContactPage() {
             <a className="text-link break-all" href={`mailto:${site.email}`}>
               {site.email}
             </a>
+            {booking && (
+              <a
+                className="button"
+                href={booking}
+                data-analytics-event="click_booking"
+                data-analytics-action="booking"
+              >
+                Book a discovery call
+              </a>
+            )}
             <a className="text-link" href={site.github} rel="me">
               GitHub ↗
             </a>

@@ -1,3 +1,4 @@
+import ClientProof from "@/components/ClientProof";
 import Hero from "@/components/Hero";
 import SignatureStats from "@/components/SignatureStats";
 import ProjectsList from "@/components/ProjectsList";
@@ -19,13 +20,28 @@ export default function Home() {
     <main id="main-content" className="page-wrap">
       <Hero />
       <SignatureStats />
-      <ProjectsList />
+      <ClientProof />
       <ServicesPreview />
+      <ProjectsList />
       <InsightsPreview />
       <StackChips />
       <Experience />
       <Testimonials />
       <FAQ />
+      <aside className="case-cta">
+        <h2>Have footage or documents you need to process?</h2>
+        <p className="text-ink-soft my-4">
+          Tell me what your team reviews today and what a useful output would
+          look like.
+        </p>
+        <a
+          href="/contact#inquiry"
+          className="button solid"
+          data-analytics-action="project_inquiry"
+        >
+          Discuss your project
+        </a>
+      </aside>
     </main>
   );
 }

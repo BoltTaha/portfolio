@@ -4,14 +4,17 @@ import { projects, repoUrl, type Project } from "@/data/projects";
 export function ProjectCards({ items }: { items: Project[] }) {
   return (
     <div className="project-grid">
-      {items.map((project, i) => (
+      {items.map((project) => (
         <article key={project.slug} className="project-card">
-          <div className="eyebrow">
-            <span aria-hidden="true">{String(i + 1).padStart(2, "0")} / </span>
-            {project.category}
-          </div>
+          <div className="eyebrow">{project.category}</div>
           <h3 className="font-serif text-[27px] leading-tight">
-            <Link href={`/projects/${project.slug}`}>{project.title}</Link>
+            <Link
+              className="card-title-link"
+              prefetch={false}
+              href={`/projects/${project.slug}`}
+            >
+              {project.title}
+            </Link>
           </h3>
           <p className="text-ink-soft mt-4 mb-5">{project.summary}</p>
           <div className="flex flex-wrap gap-2 mb-5">
@@ -23,13 +26,6 @@ export function ProjectCards({ items }: { items: Project[] }) {
           </div>
           <p className="font-mono text-xs text-ink-soft mb-5">{project.kind}</p>
           <div className="mt-auto flex flex-wrap gap-x-5 gap-y-3">
-            <Link
-              className="text-link"
-              href={`/projects/${project.slug}`}
-              aria-label={`Read case study: ${project.title}`}
-            >
-              Read case study <span aria-hidden="true">↗</span>
-            </Link>
             {project.repo ? (
               <a
                 className="text-link secondary"
@@ -56,7 +52,7 @@ export default function ProjectsList() {
           <p className="eyebrow">Selected case studies</p>
           <h2>From a problem to a working system.</h2>
         </div>
-        <Link href="/projects" className="text-link">
+        <Link href="/projects" className="text-link" prefetch={false}>
           All {projects.length} case studies →
         </Link>
       </div>

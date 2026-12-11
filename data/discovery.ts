@@ -152,6 +152,11 @@ export const clientWorkDiscovery: Record<string, DiscoveryLink[]> = {
   "basketball-clip-finder": [
     {
       kind: "Service",
+      label: "Basketball video analytics and highlight automation",
+      href: "/services/basketball-video-analytics",
+    },
+    {
+      kind: "Service",
       label: "Computer Vision and Edge AI engineering",
       href: "/services/computer-vision-engineer",
     },

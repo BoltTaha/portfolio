@@ -3,7 +3,9 @@ export interface ServiceOffer {
   title: string;
   metaTitle: string;
   shortTitle: string;
-  searchIntent: string;
+  engagement?: string;
+  topic?: import("@/lib/inquiry").ProjectTopic;
+  questions?: Array<{ question: string; answer: string }>;
   metaDescription: string;
   directAnswer: string;
   whoItHelps: string;
@@ -21,16 +23,103 @@ const clientHref = (slug: string) => `/client-work/${slug}`;
 
 export const services: ServiceOffer[] = [
   {
+    slug: "basketball-video-analytics",
+    title: "Basketball video analytics and automated highlights",
+    shortTitle: "Basketball highlights",
+    metaTitle: "Basketball Video Analytics & Automated Highlights",
+    metaDescription:
+      "Turn recorded basketball games into timestamped highlight clips. Discuss made-basket detection, a review dashboard, and a pilot using your own footage.",
+    directAnswer:
+      "Turn recorded games into timestamped scoring clips your team can review. I build custom basketball video workflows for sports platforms, leagues and coaching teams that spend hours finding the plays they need.",
+    whoItHelps:
+      "Sports software teams, league operators and video teams working with recorded basketball footage.",
+    topic: "basketball",
+    engagement:
+      "Start with a representative game or a short sample from each camera setup. We agree which events count as a success, compare the output to labeled plays, and review common misses or false alerts before deciding what to build next.",
+    problems: [
+      "Your team scrubs through full games to find scoring plays.",
+      "Scoreboards are missing or unreadable, and footage varies by gym or camera angle.",
+      "You need clips to review before publishing or importing them into your product.",
+    ],
+    deliverables: [
+      "Timestamped event list and annotated sample output from your recorded footage.",
+      "Configurable clips and a way to review or reject mistakes.",
+      "A pilot report covering missed baskets, false alarms and processing time on the agreed setup.",
+    ],
+    limitations: [
+      "Camera position, occlusion and resolution affect results. Test clips should include rim-outs, crowded plays and varied camera movement.",
+      "The delivered client case used recorded footage. Live feeds, athlete identity and automated scoring require separate validation and scope.",
+    ],
+    questions: [
+      {
+        question: "Can you use the footage we already have?",
+        answer:
+          "Yes, if a sample shows enough of the hoop and play to check each basket. Start with representative clips from the cameras and gyms you actually use.",
+      },
+      {
+        question: "How is accuracy measured?",
+        answer:
+          "Compare exported events against a manually labeled set and report missed baskets and extra clips separately. Include clips from games that were not used to tune the system.",
+      },
+      {
+        question: "What does a pilot cost?",
+        answer:
+          "Pricing depends on the number of camera setups, event types and review requirements. Share the footage format and desired output so we can define a first milestone and quote its scope.",
+      },
+    ],
+    proof: [
+      {
+        label: "Basketball Clip Finder — delivered client workflow",
+        href: clientHref("basketball-clip-finder"),
+      },
+    ],
+    relatedInsights: [
+      {
+        label: "How made-basket detection works",
+        href: "/insights/basketball-highlight-detection",
+      },
+    ],
+    stack: ["Python", "OpenCV", "YOLO", "EfficientNet", "FFmpeg"],
+    keywords: [
+      "basketball video analysis",
+      "highlight generation",
+      "event detection",
+    ],
+  },
+  {
     slug: "computer-vision-engineer",
     title: "Video Intelligence and Edge Computer Vision Engineer",
     metaTitle: "Video Analytics & Edge Computer Vision Engineer",
     shortTitle: "Video Intelligence & Edge AI",
-    searchIntent:
-      "Hire a video analytics and edge computer vision engineer for object detection, tracking, event extraction, industrial inspection, and deployment-oriented workflows.",
+    topic: "vision",
+    engagement:
+      "Share one representative camera view and the output your team needs. A first milestone can deliver annotated output, failure examples, and a measured recommendation based on your target hardware.",
+    questions: [
+      {
+        question: "Can the system run on existing edge hardware?",
+        answer:
+          "Potentially. I benchmark detection rate, end-to-end latency and memory on the target device using representative footage. The Raspberry Pi case study shows why playback speed and processing throughput need separate measurements.",
+      },
+      {
+        question: "Do I need labeled footage?",
+        answer:
+          "A small labeled sample gives us an acceptance baseline. A new detector may need more examples from your cameras, including missed events, difficult views and footage with no events.",
+      },
+      {
+        question: "What should an inspection pilot prove?",
+        answer:
+          "Use known-good and defective parts from one product and camera setup. Record missed defects, false rejects, and cases an operator should review. BoardLens shows why strong localization scores alone are insufficient for automatic rejection.",
+      },
+      {
+        question: "How do you integrate with an existing workflow?",
+        answer:
+          "Decide what should happen after a detection. A local worker can write clips and timestamped events, or an API can send results into a review application. The pilot checks that handoff and how failures are handled on your target setup.",
+      },
+    ],
     metaDescription:
-      "Hire Muhammad Taha for video analytics, object tracking, event detection, OpenCV, YOLO, ONNX Runtime, Raspberry Pi deployment, and review workflows.",
+      "Build a computer vision pilot for video analytics, industrial inspection or edge AI. Review annotated footage, failure cases and benchmarks on your hardware.",
     directAnswer:
-      "Muhammad Taha builds video intelligence and edge computer vision systems for real footage, including sports analytics, object detection, persistent tracking, event extraction, ONNX inference, industrial inspection, and human-review interfaces.",
+      "Automate the parts of camera review that take the most time. I build systems that track objects, flag events, or show likely defects, then package the evidence so an operator can review it.",
     whoItHelps:
       "Teams with footage, images, scans, or visual review workflows that need a working detection or processing system instead of a model demo.",
     problems: [
@@ -68,8 +157,8 @@ export const services: ServiceOffer[] = [
         href: projectHref("automated-color-grading"),
       },
       {
-        label: "Crisis Intelligence ML project",
-        href: projectHref("crisis-intelligence"),
+        label: "SafeSight PPE event review and evidence",
+        href: projectHref("safesight-ppe-monitoring"),
       },
     ],
     relatedInsights: [
@@ -96,12 +185,25 @@ export const services: ServiceOffer[] = [
     title: "Document AI Engineer for Scans, PDFs, and Review Workflows",
     metaTitle: "Document AI Engineer for Scans and PDFs",
     shortTitle: "Document AI",
-    searchIntent:
-      "Hire a document AI freelancer for scanned files, document preprocessing, text extraction, PDF workflows, and review systems.",
+    topic: "documents",
+    engagement:
+      "Start with a small, approved sample covering clean and difficult pages. I can compare the original and processed outputs, check which defects affect OCR, and estimate how to run the full batch with recovery and review.",
+    questions: [
+      {
+        question: "Can processing run inside our environment?",
+        answer:
+          "Yes. The scanned-records case uses approved client infrastructure. We agree which formats, storage boundaries and review steps apply before any documents change hands.",
+      },
+      {
+        question: "How do you tell whether preprocessing improves OCR?",
+        answer:
+          "Run the same OCR engine before and after preprocessing on an approved sample. For pages with reference text, compare error rates. For the rest, review readability and edge cases such as faint stamps, handwriting, and small characters.",
+      },
+    ],
     metaDescription:
       "Hire Muhammad Taha for Document AI systems: scanned document preprocessing, PDF/DOCX workflows, text extraction, Tesseract, Poppler, OpenCV, and human review.",
     directAnswer:
-      "Muhammad Taha builds Document AI workflows that prepare, extract, review, and safely process scanned documents, PDFs, DOCX files, and image-based records.",
+      "Prepare difficult scans for OCR, extract text from documents, and give reviewers a way to check exceptions before the data reaches your workflow.",
     whoItHelps:
       "Teams that have document-heavy workflows and need cleaner inputs, reviewable extraction, or local processing before downstream automation.",
     problems: [
@@ -155,8 +257,6 @@ export const services: ServiceOffer[] = [
     title: "RAG Engineer for Knowledge Systems and AI Search",
     metaTitle: "RAG Engineer for Knowledge Systems",
     shortTitle: "RAG Systems",
-    searchIntent:
-      "Hire a RAG developer for document search, grounded answers, citations, retrieval evaluation, and knowledge systems.",
     metaDescription:
       "Hire Muhammad Taha for RAG systems, vector search, Graph-RAG, retrieval evaluation, citations, OpenAI, Anthropic, Gemini, FastAPI, and backend integration.",
     directAnswer:
@@ -221,8 +321,6 @@ export const services: ServiceOffer[] = [
     title: "AI Agent Developer for Tool-Calling and Workflow Automation",
     metaTitle: "AI Agent & Workflow Automation Developer",
     shortTitle: "AI Agents",
-    searchIntent:
-      "Hire an AI agent developer for tool calling, workflow automation, guardrails, memory, retries, and human review.",
     metaDescription:
       "Hire Muhammad Taha for AI agents, tool-calling workflows, LangGraph-style automation, guardrails, human review, APIs, databases, and reliable backend integration.",
     directAnswer:
@@ -280,8 +378,6 @@ export const services: ServiceOffer[] = [
     title: "Text-to-SQL and FastAPI Engineer for Data Assistants",
     metaTitle: "Text-to-SQL & FastAPI Engineer",
     shortTitle: "Text-to-SQL",
-    searchIntent:
-      "Hire a Text-to-SQL developer for PostgreSQL AI assistants, FastAPI backends, SQL validation, and safe database access.",
     metaDescription:
       "Hire Muhammad Taha for Text-to-SQL systems with PostgreSQL, FastAPI, SQL validation, read-only execution, schema-aware retrieval, MCP, and audit-friendly controls.",
     directAnswer:
@@ -332,8 +428,7 @@ export const services: ServiceOffer[] = [
     title: "Local Document De-Identification Developer",
     metaTitle: "Local Document De-Identification Developer",
     shortTitle: "Document De-ID",
-    searchIntent:
-      "Hire a developer for local document de-identification, human review, PDF/DOCX processing, and privacy-first document workflows.",
+    topic: "documents",
     metaDescription:
       "Hire Muhammad Taha for local document de-identification systems, PDF/DOCX processing, Tesseract, Poppler, rule-based detection, human review, and verified export.",
     directAnswer:
